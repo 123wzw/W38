@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NL2Cypher 图数据库可视化查询</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 NL2Cypher 图数据库可视化查询</h1>
+            <p class="subtitle">自然语言提问 → Cypher 查询 → 子图可视化</p>
+        </header>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="query-section">
+                    <h2>💬 输入问题</h2>
+                    <div class="input-group">
+                        <input type="text" id="questionInput" placeholder="例如：爱因斯坦的学生有哪些？" value="爱因斯坦的学生有哪些？">
+                        <button id="askBtn">🔍 查询</button>
+                    </div>
+
+                    <div class="example-questions">
+                        <h3>📋 示例问题</h3>
+                        <div class="examples">
+                            <span class="example-tag">爱因斯坦的学生有哪些？</span>
+                            <span class="example-tag">爱因斯坦的学生的导师是谁？</span>
+                            <span class="example-tag">爱因斯坦的朋友有哪些？</span>
+                            <span class="example-tag">爱因斯坦的朋友的著作有哪些？</span>
+                            <span class="example-tag">费曼的老师是谁？</span>
+                            <span class="example-tag">牛顿的著作有哪些？</span>
+                            <span class="example-tag">霍金在哪工作？</span>
+                            <span class="example-tag">爱因斯坦获得过什么奖项？</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h2>📊 查询结果</h2>
+                    <div id="queryInfo" class="query-info hidden">
+                        <div class="info-item">
+                            <span class="label">问题：</span>
+                            <span id="displayQuestion"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">转换方式：</span>
+                            <span id="conversionMethod" class="method-badge"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Cypher：</span>
+                            <code id="cypherQuery"></code>
+                        </div>
+                    </div>
+
+                    <div id="resultsList" class="results-list hidden">
+                        <h3>答案列表 (<span id="resultCount">0</span> 条)</h3>
+                        <ul id="answersList"></ul>
+                    </div>
+
+                    <div id="loading" class="loading hidden">
+                        <div class="spinner"></div>
+                        <p>正在处理查询...</p>
+                    </div>
+
+                    <div id="error" class="error hidden">
+                        <p id="errorMessage"></p>
+                    </div>
+
+                    <div id="placeholder" class="placeholder">
+                        <p>👆 输入问题后点击查询按钮</p>
+                        <p>或选择上方的示例问题</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="graph-section">
+                    <div class="graph-header">
+                        <h2>🕸️ 子图可视化</h2>
+                        <div class="graph-controls">
+                            <button id="resetZoomBtn" title="重置视图">🔄 重置</button>
+                            <button id="toggleLabelsBtn" title="显示/隐藏标签">🏷️ 标签</button>
+                        </div>
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #4CAF50;"></span>
+                            <span>Person</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #2196F3;"></span>
+                            <span>Organization</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #FF9800;"></span>
+                            <span>Book</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #E91E63;"></span>
+                            <span>Award</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #9C27B0;"></span>
+                            <span>City</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #00BCD4;"></span>
+                            <span>Country</span>
+                        </div>
+                    </div>
+                    <div id="graphContainer"></div>
+                    <div id="graphPlaceholder" class="graph-placeholder">
+                        <p>🔮 执行查询后将显示相关子图</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tooltip" class="tooltip hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
